@@ -1,0 +1,103 @@
+{
+  "reports": [
+    {
+      "id": "RPT-2024-001",
+      "type": "blood",
+      "patientName": "张三",
+      "patientPhone": "13812345678",
+      "patientIdCard": "310101199001011234",
+      "reportDate": "2024-03-15",
+      "hospital": "某某市中心医院",
+      "department": "体检中心",
+      "items": [
+        { "name": "白细胞计数", "value": "6.5", "unit": "×10^9/L", "ref": "4.0-10.0", "status": "normal" },
+        { "name": "红细胞计数", "value": "4.8", "unit": "×10^12/L", "ref": "4.0-5.5", "status": "normal" },
+        { "name": "血红蛋白", "value": "145", "unit": "g/L", "ref": "120-160", "status": "normal" },
+        { "name": "血小板计数", "value": "220", "unit": "×10^9/L", "ref": "100-300", "status": "normal" },
+        { "name": "空腹血糖", "value": "5.6", "unit": "mmol/L", "ref": "3.9-6.1", "status": "normal" }
+      ],
+      "conclusion": "血常规检查结果基本正常，空腹血糖略高于参考值，建议定期复查。",
+      "doctor": "李主任"
+    },
+    {
+      "id": "RPT-2024-002",
+      "type": "imaging",
+      "patientName": "李四",
+      "patientPhone": "13923456789",
+      "patientIdCard": "310102198505051567",
+      "reportDate": "2024-03-16",
+      "hospital": "某某医科大学附属医院",
+      "department": "放射科",
+      "examType": "胸部CT",
+      "findings": [
+        "双肺纹理清晰，未见明显异常密度影",
+        "纵隔窗示心影大小形态正常",
+        "双肺门结构清晰"
+      ],
+      "conclusion": "胸部CT平扫未见明显异常，请结合临床。",
+      "doctor": "王医生"
+    },
+    {
+      "id": "RPT-2024-003",
+      "type": "ecg",
+      "patientName": "王五",
+      "patientPhone": "13634567890",
+      "patientIdCard": "310103197808081234",
+      "reportDate": "2024-03-17",
+      "hospital": "某某人民医院",
+      "department": "心电图室",
+      "examType": "常规心电图",
+      "findings": [
+        "心率：72次/分",
+        "窦性心律",
+        "心电轴不偏",
+        "ST-T段改变"
+      ],
+      "conclusion": "窦性心律，ST-T段改变，建议进一步检查。",
+      "doctor": "赵主任"
+    },
+    {
+      "id": "RPT-2024-004",
+      "type": "biochemistry",
+      "patientName": "赵六",
+      "patientPhone": "13545678901",
+      "patientIdCard": "310104199203032345",
+      "reportDate": "2024-03-18",
+      "hospital": "某某市中医院",
+      "department": "检验科",
+      "items": [
+        { "name": "谷丙转氨酶", "value": "45", "unit": "U/L", "ref": "9-50", "status": "normal" },
+        { "name": "谷草转氨酶", "value": "38", "unit": "U/L", "ref": "15-40", "status": "normal" },
+        { "name": "肌酐", "value": "98", "unit": "μmol/L", "ref": "44-97", "status": "high" },
+        { "name": "尿素氮", "value": "6.2", "unit": "mmol/L", "ref": "2.6-7.5", "status": "normal" },
+        { "name": "尿酸", "value": "420", "unit": "μmol/L", "ref": "208-428", "status": "normal" },
+        { "name": "总胆固醇", "value": "5.8", "unit": "mmol/L", "ref": "3.1-5.7", "status": "high" },
+        { "name": "甘油三酯", "value": "2.1", "unit": "mmol/L", "ref": "0.4-1.8", "status": "high" }
+      ],
+      "conclusion": "肝肾功能正常，血脂偏高，建议低脂饮食，适量运动，定期复查。",
+      "doctor": "孙主任"
+    },
+    {
+      "id": "RPT-2024-005",
+      "type": "immune",
+      "patientName": "孙七",
+      "patientPhone": "13756789012",
+      "patientIdCard": "310105198811114567",
+      "reportDate": "2024-03-19",
+      "hospital": "某某妇幼保健院",
+      "department": "检验科",
+      "items": [
+        { "name": "乙肝表面抗原", "value": "阴性", "unit": "", "ref": "阴性", "status": "normal" },
+        { "name": "乙肝表面抗体", "value": "阳性", "unit": "", "ref": "阴性/阳性", "status": "normal" },
+        { "name": "乙肝e抗原", "value": "阴性", "unit": "", "ref": "阴性", "status": "normal" },
+        { "name": "乙肝e抗体", "value": "阳性", "unit": "", "ref": "阴性", "status": "normal" },
+        { "name": "乙肝核心抗体", "value": "阳性", "unit": "", "ref": "阴性", "status": "normal" },
+        { "name": "丙肝抗体", "value": "阴性", "unit": "", "ref": "阴性", "status": "normal" },
+        { "name": "梅毒螺旋体抗体", "value": "阴性", "unit": "", "ref": "阴性", "status": "normal" },
+        { "name": "HIV抗体", "value": "阴性", "unit": "", "ref": "阴性", "status": "normal" }
+      ],
+      "conclusion": "乙肝两对半检查结果显示既往感染过乙肝病毒，目前已有保护性抗体。丙肝、梅毒、HIV检测均为阴性。",
+      "doctor": "周主任"
+    }
+  ]
+}

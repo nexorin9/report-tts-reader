@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>检查报告语音播报系统</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    button {
+      padding: 15px 25px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .report-info {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .report-info h3 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .report-info p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .alert {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .alert.warning {
+      background: #fff3cd;
+      border-color: #ffc107;
+    }
+    .alert.show {
+      display: block;
+    }
+    .audio-player {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .audio-title {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    audio {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .time-display {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #999;
+    }
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .error {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      border-radius: 10px;
+      padding: 15px;
+      color: #721c24;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .error.show {
+      display: block;
+    }
+    .voice-select {
+      margin-bottom: 15px;
+    }
+    .voice-select label {
+      display: block;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+    .voice-select select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>检查报告语音播报</h1>
+    <p class="subtitle">扫描报告二维码，获取语音播报</p>
+
+    <div class="input-group">
+      <input type="text" id="reportId" placeholder="请输入报告ID（如 RPT-2024-001）" />
+      <button id="searchBtn" onclick="fetchReport()">查询</button>
+    </div>
+
+    <div id="error" class="error"></div>
+    <div id="alert" class="alert"></div>
+
+    <div id="loading" class="loading" style="display: none;">
+      <div class="spinner"></div>
+      <p>正在加载...</p>
+    </div>
+
+    <div id="reportContent" style="display: none;">
+      <div class="report-info">
+        <h3>报告信息</h3>
+        <p id="reportText"></p>
+      </div>
+
+      <div class="voice-select">
+        <label for="voiceSelect">选择音色：</label>
+        <select id="voiceSelect">
+          <option value="zh-CN-XiaoxiaoNeural">晓晓（女声）</option>
+          <option value="zh-CN-YunxiNeural">云希（男声）</option>
+          <option value="zh-CN-YunyangNeural">云扬（男声）</option>
+          <option value="zh-CN-XiaoyiNeural">小艺（女声）</option>
+          <option value="zh-CN-YunfeiNeural">云飞（男声）</option>
+        </select>
+      </div>
+
+      <div class="audio-player">
+        <div class="audio-title">语音播报</div>
+        <audio id="audioPlayer" controls></audio>
+        <div class="progress-bar">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="time-display">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <button id="playBtn" onclick="playAudio()">播放语音</button>
+    </div>
+  </div>
+
+  <script>
+    let currentAudioId = null;
+    let currentText = null;
+
+    function showError(message) {
+      const errorDiv = document.getElementById('error');
+      errorDiv.textContent = message;
+      errorDiv.classList.add('show');
+    }
+
+    function hideError() {
+      document.getElementById('error').classList.remove('show');
+    }
+
+    function showAlert(message) {
+      const alertDiv = document.getElementById('alert');
+      alertDiv.textContent = '⚠️ ' + message;
+      alertDiv.classList.add('show', 'warning');
+    }
+
+    function hideAlert() {
+      document.getElementById('alert').classList.remove('show');
+    }
+
+    function showLoading() {
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('reportContent').style.display = 'none';
+    }
+
+    function hideLoading() {
+      document.getElementById('loading').style.display = 'none';
+    }
+
+    async function fetchReport() {
+      const reportId = document.getElementById('reportId').value.trim();
+      if (!reportId) {
+        showError('请输入报告ID');
+        return;
+      }
+
+      hideError();
+      hideAlert();
+      showLoading();
+
+      try {
+        const response = await fetch(`/api/report/${encodeURIComponent(reportId)}`);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || '获取报告失败');
+        }
+
+        currentText = data.text;
+        document.getElementById('reportText').textContent = data.text;
+
+        if (data.alerts && data.alerts.length > 0) {
+          showAlert('异常词预警: ' + data.alerts.join(', '));
+        }
+
+        hideLoading();
+        document.getElementById('reportContent').style.display = 'block';
+        currentAudioId = null;
+
+      } catch (error) {
+        hideLoading();
+        showError(error.message);
+        document.getElementById('reportContent').style.display = 'none';
+      }
+    }
+
+    async function playAudio() {
+      if (!currentText) {
+        showError('请先查询报告');
+        return;
+      }
+
+      const voice = document.getElementById('voiceSelect').value;
+      const playBtn = document.getElementById('playBtn');
+      playBtn.disabled = true;
+      playBtn.textContent = '正在生成...';
+
+      try {
+        hideError();
+
+        const response = await fetch('/api/tts/generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            text: currentText,
+            voice: voice,
+            rate: '+0%'
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || '语音生成失败');
+        }
+
+        currentAudioId = data.audioId;
+        const audio = document.getElementById('audioPlayer');
+        audio.src = `/api/audio/${currentAudioId}`;
+
+        audio.onloadedmetadata = () => {
+          document.getElementById('duration').textContent = formatTime(audio.duration);
+        };
+
+        audio.ontimeupdate = () => {
+          const progress = (audio.currentTime / audio.duration) * 100;
+          document.getElementById('progressFill').style.width = progress + '%';
+          document.getElementById('currentTime').textContent = formatTime(audio.currentTime);
+        };
+
+        audio.onended = () => {
+          document.getElementById('progressFill').style.width = '0%';
+          playBtn.disabled = false;
+          playBtn.textContent = '播放语音';
+        };
+
+        audio.onerror = () => {
+          showError('音频播放失败');
+          playBtn.disabled = false;
+          playBtn.textContent = '播放语音';
+        };
+
+        await audio.play();
+        playBtn.textContent = '播放中...';
+
+      } catch (error) {
+        showError(error.message);
+        playBtn.disabled = false;
+        playBtn.textContent = '播放语音';
+      }
+    }
+
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // 按回车触发查询
+    document.getElementById('reportId').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        fetchReport();
+      }
+    });
+  </script>
+</body>
+</html>
